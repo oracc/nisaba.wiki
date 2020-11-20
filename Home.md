@@ -1,0 +1,11 @@
+Welcome to the vscode-language-sample wiki!
+
+## Webview investigations
+We looked at the Markdown preview functionality which is built into VS code.
+
+- The Markdown extension seems to be split in two: markdown-basic has, well, basic stuff, and [markdown-language-features](https://github.com/microsoft/vscode/tree/master/extensions/markdown-language-features) has all the webview stuff.
+- The latter seems to be pretty generic? Or at least the general structure could be replicated, even if not inheriting from the code directly.
+- Commands can be defined in a [separate class](https://github.com/microsoft/vscode/blob/ff1887be3e07b5d16760376106d6234cad5356a6/extensions/markdown-language-features/src/commands/refreshPreview.ts#L10)...
+- ...and then registered by [instantiating that class](https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/src/extension.ts#L69)
+- A command to refresh the webview goes through several layers of managers, collections etc, until eventually it calls a method in a [content provider class](https://github.com/microsoft/vscode/blob/ff1887be3e07b5d16760376106d6234cad5356a6/extensions/markdown-language-features/src/features/previewContentProvider.ts#L51).
+- We still don't know what triggers the automatic refresh in the preview.
