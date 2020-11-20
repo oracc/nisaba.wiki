@@ -8,4 +8,5 @@ We looked at the Markdown preview functionality which is built into VS code.
 - Commands can be defined in a [separate class](https://github.com/microsoft/vscode/blob/ff1887be3e07b5d16760376106d6234cad5356a6/extensions/markdown-language-features/src/commands/refreshPreview.ts#L10)...
 - ...and then registered by [instantiating that class](https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/src/extension.ts#L69)
 - A command to refresh the webview goes through several layers of managers, collections etc, until eventually it calls a method in a [content provider class](https://github.com/microsoft/vscode/blob/ff1887be3e07b5d16760376106d6234cad5356a6/extensions/markdown-language-features/src/features/previewContentProvider.ts#L51).
+- All of this is done in Typescript, without embedding a Javascript script (or at least [the script that is embedded](https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/pre.js) does not seem relevant).
 - We still don't know what triggers the automatic refresh in the preview.
