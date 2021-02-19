@@ -1,6 +1,17 @@
 Welcome to the vscode-language-sample wiki!
 
+## Right-to-left scripts
+
+We want to provide a straightforward way for users to work with right-to-left (RTL) scripts, such as Arabic.  Unfortunately Visual Studio Code doesn't natively support them, as reported several times:
+
+* [Issue with most of the discussion](https://github.com/microsoft/vscode/issues/11770)
+* [Similar issue with discussion of possible solution](https://github.com/microsoft/vscode/issues/86667)
+* [Another related issue which is in backlog of the developers](https://github.com/microsoft/vscode/issues/83365)
+
+If proper support for RTL scripts was included in Visual Studio Code, there would basically be nothing for us to do in this regard.  However we need to work around this limitation.  One way to do it is to show the Arabic translation of the text in a separate pane, using [webviews](https://code.visualstudio.com/api/extension-guides/webview), similar to how the default Markdown extension shows the preview of the text, see below for further details.
+
 ## Webview investigations
+
 We looked at the Markdown preview functionality which is built into VS code.
 
 - The Markdown extension seems to be split in two: markdown-basic has, well, basic stuff, and [markdown-language-features](https://github.com/microsoft/vscode/tree/master/extensions/markdown-language-features) has all the webview stuff.
