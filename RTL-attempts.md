@@ -3,4 +3,4 @@
 - Setting the direction with HTML: Add `dir="rtl"` in the tag: `<div style="top:36px;height:18px;" class="view-line" dir="rtl"><span><span class="mtk1">More&nbsp;lines</span></span></div>`
     - Needs to be in the **div**, not the span.
     - `dir="auto"` does not seem to work (always sets left-to-right)
-- 
+- CSS does not seem to work yet...
