@@ -1,0 +1,6 @@
+- Each line in the standard VS Code editor is a `span` inside a `div` of class `view-line`. The following selector should apply: `.view-line>span` (see also [this suggestion](https://github.com/microsoft/vscode/issues/11770#issuecomment-761884647))
+    - Sometimes(?) there are two levels of span? Maybe this only appeared when messing with direction. **TODO** Check again!
+- Setting the direction with HTML: Add `dir="rtl"` in the tag: `<div style="top:36px;height:18px;" class="view-line" dir="rtl"><span><span class="mtk1">More&nbsp;lines</span></span></div>`
+    - Needs to be in the **div**, not the span.
+    - `dir="auto"` does not seem to work (always sets left-to-right)
+- 
