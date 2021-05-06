@@ -14,4 +14,30 @@ To work around this, you can:
 - run the tests through the GUI (see below)
 
 ## GUI
+An advantage of this is that you can also run the tests in debug mode (*how?*).
+
+You will first need to create a launch configuration to do this.
+1. Open the `.vscode/launch.json` file (you can use the command "Open launch.json" from the Palette)
+1. Add this configuration in the `configurations` key:
+```json
+       {
+            "name": "Run tests",
+            "request": "launch",
+            "runtimeArgs": [
+                "run-script",
+                "test"
+            ],
+            "runtimeExecutable": "npm",
+            "skipFiles": [
+                "<node_internals>/**"
+            ],
+            "type": "pwa-node"
+        }
+```
+The above adds the option to replicate the `npm run test` command from within the GUI.
+
+When that is done, you can run the tests:
+1. Selecting the Run/Debug icon on the sidebar on the left, to access these options.
+1. From the dropdown "RUN AND DEBUG" menu, choose the "Run tests" configuration (or whatever you named it above).
+1. Click the run icon next to the name.
 
